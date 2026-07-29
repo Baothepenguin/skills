@@ -1,17 +1,44 @@
-# Bao's Agent Skills
+# Skills for Builders
 
-Portable [Agent Skills](https://agentskills.io/) for closing the gap between
-"the work looks done" and "the work is actually finished."
+[![skills.sh](https://skills.sh/b/itsbaohua/skills)](https://skills.sh/itsbaohua/skills/pre-archive)
+
+Small, practical [Agent Skills](https://agentskills.io/) for people who build.
+
+These skills help agents do the quiet work that separates a plausible result
+from a finished one. They are portable, composable, easy to inspect, and
+designed to work across models and agent harnesses.
+
+## Install
+
+```sh
+npx skills@latest add itsbaohua/skills
+```
+
+The installer discovers the available skills and lets you choose where to
+install them. To install `pre-archive` directly:
+
+```sh
+npx skills@latest add itsbaohua/skills --skill pre-archive
+```
 
 ## Skills
 
+| Skill | What it does |
+| --- | --- |
+| [`pre-archive`](skills/pre-archive/SKILL.md) | Audits completed work before a task or conversation is archived. |
+
 ### `pre-archive`
 
-Runs a closure audit before a task, thread, chat, or conversation is archived.
-It resolves meaningful follow-up, captures reusable lessons, cleans verified
-task-owned artifacts, and checks the real acceptance surface.
+A task is not finished just because the last implementation step passed.
+`pre-archive` checks the full closeout:
 
-When the audit passes, the skill uses a two-turn handshake:
+- resolves meaningful follow-up
+- captures durable lessons
+- cleans verified task-owned artifacts
+- checks the real acceptance surface
+- confirms that the conversation is genuinely ready to close
+
+When the audit passes, the skill uses a guarded two-turn handshake:
 
 ```text
 Assistant: Goodbye
@@ -19,36 +46,32 @@ User: bye
 Harness: archives or closes the current conversation
 ```
 
-The archive action fires only when the transcript shows an explicit archive,
-pre-archive, or readiness request; the assistant's immediately preceding
-message was the skill's exact `Goodbye` greenlight; and the user's whole
-acknowledgement is exactly `bye` or `goodbye` after whitespace trimming. A
-casual farewell cannot close a conversation without that sequence.
+The handshake cannot be triggered by a casual farewell. It requires an
+explicit archive, pre-archive, or readiness request, followed by the skill's
+exact `Goodbye` greenlight and the user's exact `bye` or `goodbye`
+acknowledgement.
 
-If the harness has no native archive or close action, the skill reports the
-precise manual step instead. It accepts only an action documented to preserve
-history; deletion, discard, and ambiguous closure capabilities are rejected.
-Automatic acknowledgement also requires a harness that re-evaluates skill
-triggers on each user turn.
+If the harness cannot archive safely, the skill gives the precise manual step
+instead. It never substitutes deletion, discard, or an ambiguous close action.
 
-## Install
+## Principles
 
-Copy the skill directory into a skills directory supported by your agent. For a
-project using the open Agent Skills convention:
+- **Harness agnostic.** No dependency on a specific agent, model, or tool name.
+- **Evidence over appearances.** Completion is checked against the real
+  acceptance surface.
+- **Safe by default.** User work, history, and unrelated changes are preserved.
+- **Small and inspectable.** Standard `SKILL.md` files, Markdown references, and
+  no runtime dependencies.
 
-```sh
-mkdir -p .agents/skills
-cp -R skills/pre-archive .agents/skills/pre-archive
-```
+## Evaluation
 
-The package uses only the standard `SKILL.md` format and Markdown reference
-files. It has no scripts, dependencies, or harness-specific tool names.
+Behavioral cases in [`evals/pre-archive.md`](evals/pre-archive.md) cover the
+greenlight handshake, hold behavior, capability fallback, and accidental-close
+boundaries.
 
-## Evaluate
+## Contributing
 
-The behavioral cases in
-[`evals/pre-archive.md`](evals/pre-archive.md) cover the greenlight handshake,
-hold behavior, capability fallback, and accidental-close boundaries.
+Ideas and improvements are welcome through issues and pull requests.
 
 ## License
 
