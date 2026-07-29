@@ -45,9 +45,12 @@ then use:
 ```sh
 git worktree remove <exact-path>
 git worktree list --porcelain
-git worktree prune
-git worktree list --porcelain
 ```
 
-Prune only after verifying the removal target and remaining worktree list.
+Do not run `git worktree prune` as routine cleanup. It can remove administrative
+records for other missing worktrees. When stale registrations themselves block
+the task, first run `git worktree prune --dry-run`, prove every reported record
+is task-owned and safe to remove, then prune and reinspect the full worktree
+list.
+
 Classify every retained worktree as active or intentionally durable.
