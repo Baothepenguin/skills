@@ -4,7 +4,7 @@ description: "Audit completed work before archiving: resolve meaningful follow-u
 license: MIT
 compatibility: "Works with Agent Skills-compatible harnesses. Automatic closure requires per-turn skill activation and a documented history-preserving archive/close action."
 metadata:
-  author: baothepenguin
+  author: itsbaohua
   version: "1.0.0"
 ---
 
