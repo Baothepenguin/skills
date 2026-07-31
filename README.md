@@ -86,18 +86,19 @@ The skill checks:
 When the audit passes, it uses a guarded two-turn handshake:
 
 ```text
-Assistant: Goodbye
+Assistant: Sayonara
 User: bye
 Harness: archives or closes the current conversation
 ```
 
-A casual farewell cannot trigger automatic closure. The transcript must prove
-an explicit archive audit, a valid greenlight, and the user's immediate exact
-`bye` or `goodbye` acknowledgement.
+A greenlight selects a fresh phrase from a small farewell pool and avoids
+repeating the most recent visible selection. A casual farewell cannot trigger
+automatic closure. The transcript must prove an explicit archive audit, a
+valid greenlight, and the user's immediate exact `bye` or `goodbye`
+acknowledgement.
 
 If the user asks for a review first, the skill can return a concise
-`Pre-archive: GREENLIGHT` summary and still end with the exact `Goodbye`
-signal.
+`Pre-archive: GREENLIGHT` summary and still end with an approved farewell.
 
 If the harness cannot archive safely, the skill gives the precise manual step
 instead. It never substitutes deletion, discard, or an ambiguous close action.
@@ -130,7 +131,7 @@ skill itself.
 
 ## Examples and evaluation
 
-- [Representative HOLD and GREENLIGHT transcripts](skills/pre-archive/references/transcript-examples.md)
+- [Terminal handshake protocol](skills/pre-archive/references/terminal-protocol.md)
 - [Behavioral evaluation matrix](evals/pre-archive.md)
 - [Worktree closeout guardrails](skills/pre-archive/references/worktree-closeout.md)
 - [Hygiene safety guardrails](skills/pre-archive/references/hygiene-safety.md)
@@ -147,6 +148,7 @@ npx skills@latest add . --list
 ```text
 skills/pre-archive/
 ├── SKILL.md
+├── agents/openai.yaml
 ├── assets/templates/
 └── references/
 evals/
@@ -155,9 +157,10 @@ CHANGELOG.md
 CONTRIBUTING.md
 ```
 
-The core instructions remain in `SKILL.md`. Conditional detail lives in
-references, output scaffolds live in templates, and behavior is exercised
-through explicit eval cases.
+The core audit remains in `SKILL.md`. Conditional protocol and safety detail
+live in references, output scaffolds live in templates, interface metadata
+lives under `agents/`, and behavior is exercised through repository-level
+evals.
 
 ## Contributing
 

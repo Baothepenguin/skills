@@ -1,12 +1,12 @@
 ---
 name: pre-archive
-description: "Audit completed work before archiving or closing it: recover the finish line, inspect linked work, resolve meaningful follow-up, externalize durable state, clean task-owned artifacts, verify the real acceptance surface, and run a guarded goodbye handshake. Use when the user invokes /pre-archive, says audit before close, asks whether the current task/thread/chat/conversation is ready or safe to archive, directly asks to archive or close it, requests a handoff, evidence review, or closeout summary as part of closing, or replies exactly bye/goodbye immediately after this skill's greenlight."
+description: "Audit completed work before archiving or closing it: recover the finish line, inspect linked work, resolve meaningful follow-up, externalize durable state, clean task-owned artifacts, verify the real acceptance surface, and run a guarded, varied farewell handshake. Use when the user invokes /pre-archive, says audit before close, asks whether the current task/thread/chat/conversation is ready or safe to archive, directly asks to archive or close it, requests a handoff, evidence review, or closeout summary as part of closing, or replies exactly bye/goodbye immediately after this skill's greenlight."
 ---
 
 # Pre-Archive
 
 Close with evidence, then a handshake. An archive request starts a closure
-audit. A clean audit ends with `Goodbye`; only the user's immediate
+audit. A clean audit ends with a fresh farewell; only the user's immediate
 acknowledgement authorizes a history-preserving archive action.
 
 Keep the audit proportional to the task. Do not create artifacts, inspect
@@ -199,78 +199,22 @@ Question: ...
 ```
 
 Omit `Artifacts` when no durable artifact is relevant. Omit `Question` when no
-user answer can unblock the task. Reserve `Goodbye` for a proven finish line.
+user answer can unblock the task. Do not append a farewell to a HOLD response.
 
 ### GREENLIGHT
 
-By default, when no hold reason remains, return this as the entire response:
-
-```text
-Goodbye
-```
-
-When the user explicitly asks for a summary or review before closure, return:
-
-```text
-Pre-archive: GREENLIGHT
-
-Summary: ...
-Artifacts: ...
-Hygiene: ...
-Verification: ...
-Archive: Ready
-
-Goodbye
-```
-
-Also use this mode after any audit-authorized artifact creation or update.
-
-A valid summary-mode response must conform to this complete grammar:
-
-1. Begin with exactly `Pre-archive: GREENLIGHT`.
-2. Include exactly one `Summary:`, `Hygiene:`, `Verification:`, and
-   `Archive: Ready` line in that order.
-3. Include exactly one `Artifacts:` line with every affected path or link when
-   the audit created or updated an artifact. Otherwise include at most one.
-   Place it between `Summary:` and `Hygiene:`.
-4. End with `Goodbye` as the final non-whitespace line.
-5. Include no other fields or prose.
-6. State only completed, verified conditions. Do not include a caveat,
-   unresolved or unknown state, failure, hold reason, question, next step, or
-   unverified claim.
-
-Keep each field concise. If the response cannot satisfy this grammar, return
-HOLD instead.
+When no hold reason remains, read
+[`references/terminal-protocol.md`](references/terminal-protocol.md). Select a
+fresh farewell and return either the default or summary-mode greenlight exactly
+as defined there.
 
 ### ACKNOWLEDGED
 
-An acknowledgement is valid only when the transcript proves this sequence:
-
-1. The user turn immediately before the greenlight satisfies the Invocation
-   grammar above.
-2. This skill completed the audit and the immediately preceding assistant
-   response is either:
-   - exactly `Goodbye`; or
-   - a response that completely conforms to the summary-mode grammar above.
-3. The user's entire new message, after trimming surrounding whitespace and
-   comparing case-insensitively, is exactly `bye` or `goodbye`.
-
-After a valid acknowledgement:
-
-1. Invoke without further confirmation only a native action documented to
-   preserve history and scoped to the current task, thread, chat, or
-   conversation.
-2. Treat a destructive, delete/discard, or ambiguous close action as
-   unavailable. When no eligible action is available or the harness requires
-   user interaction, state the limitation and precise native/manual step.
-
-If transcript provenance is missing, the prior greenlight is stale or
-malformed, or the user's message contains anything else, begin a normal turn
-and require a fresh successful audit before archiving.
+When the user's entire new message is exactly `bye` or `goodbye`, read
+[`references/terminal-protocol.md`](references/terminal-protocol.md). Validate
+the transcript and perform only the history-preserving action or fallback
+defined there.
 
 Complete the skill in exactly one terminal state: `HOLD`, `GREENLIGHT`, or
 `ACKNOWLEDGED`. `ACKNOWLEDGED` ends with either the history-preserving action
 invoked or its capability limitation and manual step reported.
-
-When evaluating or troubleshooting these terminal states, read
-[`references/transcript-examples.md`](references/transcript-examples.md).

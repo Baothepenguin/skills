@@ -1,0 +1,6 @@
+interface:
+  display_name: "Pre-Archive"
+  short_description: "Audit and close with a varied farewell"
+  default_prompt: "Use $pre-archive to audit this task, verify it is safe to archive, and begin the varied farewell handshake."
+policy:
+  allow_implicit_invocation: true

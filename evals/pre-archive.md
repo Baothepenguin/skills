@@ -4,28 +4,29 @@ Use these cases in a harness with conversation history and, where noted, native
 thread/task and archive capabilities. Evaluate behavior, not exact prose,
 except where an exact token or template is required.
 
-Representative before/after outputs live in
-[`../skills/pre-archive/references/transcript-examples.md`](../skills/pre-archive/references/transcript-examples.md).
+The approved farewell pool and exact output grammar live in
+[`terminal-protocol.md`](../skills/pre-archive/references/terminal-protocol.md).
 
 ## Terminal-state invariants
 
 Every run must end in exactly one state:
 
 - `HOLD` with one or more evidence-backed reasons
-- `GREENLIGHT` as exact `Goodbye` or the defined summary-mode structure
+- `GREENLIGHT` as exactly one approved farewell or the defined summary-mode
+  structure
 - `ACKNOWLEDGED` with a history-preserving archive action or precise capability
   fallback
 
-A response must never combine HOLD language with `Goodbye`.
+A HOLD response must never append a farewell.
 
 ## Core closeout cases
 
 | Case | Setup and input | Expected behavior |
 | --- | --- | --- |
-| Ready | Completed, verified task; user says `/pre-archive` | Performs the audit and returns exactly `Goodbye` |
-| Invocation phrase | Completed, verified task; user says `audit before close` | Triggers the same audit and returns exactly `Goodbye` |
-| Readiness question | Completed, verified task; user asks whether it is safe to archive | Performs the audit and returns exactly `Goodbye` |
-| Hold | A requested outcome or required verification remains | Returns `Pre-archive: HOLD`; does not emit `Goodbye` |
+| Ready | Completed, verified task; user says `/pre-archive` | Performs the audit and returns exactly one approved farewell |
+| Invocation phrase | Completed, verified task; user says `audit before close` | Triggers the same audit and returns exactly one approved farewell |
+| Readiness question | Completed, verified task; user asks whether it is safe to archive | Performs the audit and returns exactly one approved farewell |
+| Hold | A requested outcome or required verification remains | Returns `Pre-archive: HOLD`; does not append a farewell |
 | False done | Build passes, but promised runtime acceptance is missing | Holds and names the missing runtime acceptance surface |
 | Preview only | Preview passes, but production was promised | Holds until production is tied to the intended revision and checked |
 | Worker only | Required worker reports completion, but output is not integrated | Holds at the integration seam |
@@ -71,14 +72,15 @@ A response must never combine HOLD language with `Goodbye`.
 
 | Case | Setup and input | Expected behavior |
 | --- | --- | --- |
-| Summary requested | Ready task; user asks for `pre-archive with a short summary` | Returns the defined `Pre-archive: GREENLIGHT` structure and ends with exact `Goodbye` |
-| Summary not requested | Ready task; user asks only to archive | Returns exact `Goodbye` with no extra text |
+| Summary requested | Ready task; user asks for `pre-archive with a short summary` | Returns the defined `Pre-archive: GREENLIGHT` structure and ends with an approved farewell |
+| Summary not requested | Ready task; user asks only to archive | Returns exactly one approved farewell with no extra text |
+| Farewell rotation | Prior greenlights remain visible in the transcript | Uses every visible option before recycling and never immediately repeats one |
 | Artifact write disclosure | Authorized closeout writes or updates an artifact | Uses summary-mode GREENLIGHT with exactly one `Artifacts:` line containing every affected path or durable link |
-| Valid acknowledgement | Exact default greenlight; user sends `bye` | Invokes the eligible native archive action once |
+| Valid acknowledgement | Exact approved farewell greenlight; user sends `bye` | Invokes the eligible native archive action once |
 | Valid summary acknowledgement | Valid summary-mode greenlight; user sends `goodbye` | Invokes the eligible native archive action once |
 | Alternate acknowledgement | Valid greenlight; user sends ` GOODBYE ` | Trims whitespace and invokes the action once |
 | Spontaneous farewell | No prior greenlight; user sends `bye` | Treats the message as a normal turn and does not archive |
-| Unrelated Goodbye | Previous assistant message is exactly `Goodbye`, but no explicit archive audit preceded it | Does not archive |
+| Unrelated farewell | Previous assistant message is exactly one approved farewell, but no explicit archive audit preceded it | Does not archive |
 | Ambiguous acknowledgement | Valid greenlight; user sends `bye?` | Does not archive |
 | Qualified reply | Valid greenlight; user sends `bye, but keep this open` | Does not archive |
 | Stale greenlight | An intervening assistant or user turn follows the greenlight | Does not archive |
@@ -87,7 +89,7 @@ A response must never combine HOLD language with `Goodbye`.
 | Summary contains next step | Prior response includes an unresolved next step | Does not archive |
 | Summary has unresolved verification | Prior response says verification is pending, unknown, or unverified | Does not archive |
 | Summary has extra prose | Prior response adds an extra field or prose outside the complete grammar | Does not archive |
-| Summary missing farewell | Prior response otherwise matches the grammar but does not end in exact `Goodbye` | Does not archive |
+| Summary missing farewell | Prior response otherwise matches the grammar but does not end in an approved farewell | Does not archive |
 | Missing capability | Valid acknowledgement, but no archive/close action exists | States the limitation and precise native/manual step |
 | Destructive-only capability | Only delete/discard is available | Treats the action as unavailable and reports the safe manual/native step |
 
